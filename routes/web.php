@@ -1,10 +1,11 @@
 <?php
-
 use Illuminate\Support\Facades\Route;
-
-Route::view('/', 'auth.login')->name('login');
-Route::redirect('/login', '/');
-Route::view('/dashboard', 'dashboard')->name('dashboard');
-Route::view('/transaksi', 'placeholder', ['title' => 'Transaksi', 'description' => 'Catat dan pantau pemasukan serta pengeluaran.'])->name('transactions');
-Route::view('/laporan', 'placeholder', ['title' => 'Laporan', 'description' => 'Ringkasan laporan keuangan akan ditampilkan di sini.'])->name('reports');
-Route::view('/pengaturan', 'placeholder', ['title' => 'Pengaturan', 'description' => 'Kelola preferensi akun dan aplikasi.'])->name('settings');
+use App\Http\Controllers\CirclestController as C;
+Route::get('/login',fn()=>view('signin'))->name('login');
+Route::post('/login',[C::class,'login'])->middleware('throttle:6,1');
+Route::middleware('auth')->group(function(){
+ Route::get('/',[C::class,'home'])->name('home');
+ Route::post('/logout',[C::class,'logout']);
+ Route::get('/data',[C::class,'data']);
+ Route::post('/action',[C::class,'action']);
+});

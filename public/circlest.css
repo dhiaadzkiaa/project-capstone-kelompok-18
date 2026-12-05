@@ -1,0 +1,1063 @@
+/* ==========================================================================
+   CIRCLEST Admin — Stylesheet
+   --------------------------------------------------------------------------
+   1. Variabel & reset
+   2. Layout utama (shell, workspace, main, footer)
+   3. Sidebar
+   4. Topbar
+   5. Tipografi & heading
+   6. Kartu, statistik & badge
+   7. Tabel & paginasi
+   8. Form, filter & tombol
+   9. Grafik & distribusi
+   10. Detail, dokumen, profil
+   11. Dialog & notifikasi
+   12. Ringkasan pendapatan
+   13. Responsif
+   ========================================================================== */
+
+
+/* 1. VARIABEL & RESET
+   ========================================================================== */
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  color: #17251f;
+  background: #f1f3f6;
+
+  --green: #13763d;
+  --deep: #095931;
+  --line: #e4eae6;
+  --muted: #52635a;
+  --pale: #eaf7ee;
+
+  --sidebar-surface: #fdfdfd;
+  --sidebar-line: #e2e6eb;
+  --sidebar-ink: #1a202d;
+  --sidebar-green: #0d5433;
+  --sidebar-mint: #daf3e5;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea { font: inherit; }
+
+button,
+select { cursor: pointer; }
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #1d895b;
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  top: -50px;
+}
+
+.skip:focus {
+  top: 0;
+  z-index: 2;
+  padding: 8px;
+  background: white;
+}
+
+
+/* 2. LAYOUT UTAMA
+   ========================================================================== */
+.shell {
+  display: grid;
+  grid-template-columns: 306px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.workspace {
+  min-width: 0;
+  background: #eff2f5;
+}
+
+main {
+  max-width: 1600px;
+  margin: auto;
+  padding: 24px 26px 10px;
+}
+
+footer {
+  padding: 13px 26px 22px;
+  color: var(--muted);
+  font-size: .8rem;
+}
+
+
+/* 3. SIDEBAR
+   ========================================================================== */
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 5px 0 0;
+  background: var(--sidebar-surface);
+  color: var(--sidebar-ink);
+  border-right: 1px solid var(--sidebar-line);
+}
+
+/* Brand / logo */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 9px 20px;
+  color: var(--deep);
+  font-size: 25px;
+  font-weight: 850;
+  letter-spacing: -.7px;
+}
+
+.brand span {
+  font-size: 34px;
+  line-height: 1;
+}
+
+.sidebar-brand {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 134px;
+  border-bottom: 1px solid var(--sidebar-line);
+}
+
+.sidebar .brand {
+  justify-content: center;
+  width: 220px;
+  max-width: 90%;
+  padding: 0;
+}
+
+.sidebar .brand img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+
+.sidebar .role {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 4px 16px;
+  background: var(--sidebar-mint);
+  color: #115c3e;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 19px;
+}
+
+/* Navigasi */
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 28px 12px 16px 13px;
+  overflow: auto;
+}
+
+.nav-group {
+  display: grid;
+  gap: 6px;
+}
+
+.nav-group + .nav-group {
+  margin-top: 23px;
+  padding-top: 21px;
+  border-top: 1px solid var(--sidebar-line);
+}
+
+.sidebar nav a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 54px;
+  padding: 0 16px;
+  font-size: 18px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.sidebar nav a span {
+  width: 19px;
+  text-align: center;
+}
+
+.sidebar nav svg {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  color: #526273;
+}
+
+/* Gaya menu CIRCLEST (pakai #nav agar menang atas aturan umum) */
+#nav a {
+  border-radius: 30px;
+  transition: all .3s ease;
+}
+
+#nav a[aria-current="page"] {
+  background-color: #ffffff;
+  color: #147a43;
+  font-weight: 600;
+}
+
+#nav a[aria-current="page"] svg {
+  color: #147a43;
+  stroke: #147a43;
+}
+
+/* Hover harus setelah aria-current agar tetap berlaku di menu aktif */
+#nav a:hover {
+  background-color: #217747;
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(33, 119, 71, .18);
+}
+
+#nav a:hover svg {
+  color: #ffffff;
+  stroke: #ffffff;
+}
+
+/* Identitas pengguna */
+.identity {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 89px;
+  margin-top: auto;
+  padding: 24px 20px 16px;
+  border-top: 1px solid var(--sidebar-line);
+  font-size: 18px;
+  line-height: 23px;
+}
+
+.identity small,
+header small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+}
+
+.sidebar .identity small {
+  color: #586575;
+  font-size: 15px;
+  line-height: 19px;
+}
+
+.avatar {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: #dff4e5;
+  color: var(--deep);
+  border-radius: 50%;
+  font-weight: 800;
+}
+
+.sidebar .identity .avatar {
+  width: 49px;
+  height: 49px;
+  background: var(--sidebar-mint);
+  color: #145e40;
+}
+
+.sidebar-toggle { display: none; }
+
+
+/* 4. TOPBAR
+   ========================================================================== */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 69px;
+  padding: 12px 26px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+
+.workspace header.topbar {
+  gap: 24px;
+  min-height: 78px;
+  padding: 12px 28px;
+}
+
+.topbar-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.topbar-title strong {
+  display: block;
+  color: #17251f;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.topbar-title small {
+  display: block;
+  margin-top: 4px;
+  color: #849087;
+  font-size: .8rem;
+}
+
+.header-actions {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.period {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  font-size: .82rem;
+  white-space: nowrap;
+}
+
+.notification-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+
+.notification-dot {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 7px;
+  height: 7px;
+  background: #e35d5b;
+  border-radius: 50%;
+}
+
+.logout-form { margin: 0; }
+
+.logout-form .btn {
+  padding: 8px 15px;
+  border-radius: 8px;
+}
+
+
+/* 5. TIPOGRAFI & HEADING
+   ========================================================================== */
+h1, h2, h3, p { margin: 0; }
+
+h1 {
+  font-size: 1.55rem;
+  letter-spacing: -.03em;
+}
+
+h2 { font-size: 1.06rem; }
+h3 { font-size: .92rem; }
+
+.heading,
+.card-head,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.heading { margin-bottom: 17px; }
+
+.subtitle,
+.muted {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: .88rem;
+}
+
+.mini { font-size: .78rem; }
+
+.text-link {
+  color: var(--green);
+  font-size: .87rem;
+  font-weight: 700;
+}
+
+
+/* 6. KARTU, STATISTIK & BADGE
+   ========================================================================== */
+.cards,
+.cols {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cols  { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+
+.card {
+  min-width: 0;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #e8ece9;
+  border-radius: 11px;
+  box-shadow: 0 2px 9px #22452d08;
+}
+
+.card-head { margin-bottom: 12px; }
+
+.stack {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.list-gap > * + * { margin-top: 11px; }
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 1.45rem;
+}
+
+.stat small {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--muted);
+}
+
+.stat-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  border-radius: 9px;
+}
+
+/* Warna status (dipakai oleh .stat-icon dan .pill) */
+.good,    .income   { background: #e8f7ed; color: #126238; }
+.wait,    .revision { background: #fff3d6; color: #805400; }
+.bad,     .expense  { background: #ffeceb; color: #9b302e; }
+.program            { background: #edeafa; color: #593986; }
+
+.pill {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 20px;
+  font-size: .76rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+
+/* 7. TABEL & PAGINASI
+   ========================================================================== */
+.table-scroll { overflow: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .86rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+th {
+  background: #f3f5f6;
+  color: #41524a;
+  font-size: .73rem;
+  letter-spacing: .025em;
+  text-transform: uppercase;
+}
+
+th,
+td {
+  padding: 10px 9px;
+  border-bottom: 1px solid #edf0ed;
+}
+
+tbody tr:hover { background: #f9fcfa; }
+
+.empty {
+  padding: 20px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+
+/* 8. FORM, FILTER & TOMBOL
+   ========================================================================== */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 9px;
+  margin-bottom: 14px;
+}
+
+.filters label        { flex: 1; min-width: 125px; }
+.filters .search      { flex: 2; min-width: 185px; }
+
+label {
+  display: grid;
+  gap: 5px;
+  font-size: .86rem;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 37px;
+  padding: 8px 10px;
+  color: #18291f;
+  background: #fff;
+  border: 1px solid #d8e2db;
+  border-radius: 7px;
+}
+
+textarea {
+  min-height: 104px;
+  resize: vertical;
+}
+
+input[type=checkbox] {
+  width: 19px;
+  min-height: 19px;
+  accent-color: var(--green);
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.form-grid .wide { grid-column: 1 / -1; }
+
+.form-error {
+  margin-top: 6px;
+  color: #9b302e;
+  font-size: .86rem;
+}
+
+.save-row {
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+
+/* Tombol */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 12px;
+  color: var(--deep);
+  background: white;
+  border: 1px solid #bed5c5;
+  border-radius: 7px;
+  font-size: .84rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.btn:hover { background: var(--pale); }
+
+.primary {
+  color: white;
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.primary:hover { background: var(--deep); }
+
+.danger { color: #9b302e; border-color: #e7b9b8; }
+.warn   { color: #805400; border-color: #dfc884; }
+
+
+/* 9. GRAFIK & DISTRIBUSI
+   ========================================================================== */
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 12px;
+}
+
+.chart text {
+  fill: var(--muted);
+  font-size: 11px;
+}
+
+.distribution {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  min-height: 194px;
+}
+
+.donut {
+  display: grid;
+  place-items: center;
+  width: 140px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.donut > div {
+  display: grid;
+  place-content: center;
+  width: 101px;
+  aspect-ratio: 1;
+  background: #fff;
+  border-radius: 50%;
+  text-align: center;
+}
+
+.donut strong { font-size: 1.4rem; }
+
+.legend {
+  display: grid;
+  gap: 10px;
+  font-size: .84rem;
+}
+
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 7px;
+  border-radius: 50%;
+}
+
+
+/* 10. DETAIL, DOKUMEN, PROFIL
+   ========================================================================== */
+.details {
+  display: grid;
+  grid-template-columns: minmax(115px, .9fr) 1.6fr;
+  gap: 10px 14px;
+  margin: 14px 0 0;
+  font-size: .89rem;
+}
+
+.details dt { color: var(--muted); }
+
+.details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.doc,
+.history {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: .87rem;
+}
+
+/* .profile harus setelah .cols agar menimpa grid-template-columns */
+.profile { grid-template-columns: minmax(220px, .65fr) minmax(0, 1.65fr); }
+
+.profile-card { text-align: center; }
+
+.portrait {
+  display: grid;
+  place-items: center;
+  width: 100px;
+  height: 100px;
+  margin: 8px auto 13px;
+  background: #dcf3e4;
+  color: var(--deep);
+  border-radius: 50%;
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+
+/* 11. DIALOG & NOTIFIKASI
+   ========================================================================== */
+dialog {
+  width: min(520px, calc(100% - 28px));
+  padding: 20px;
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+dialog::backdrop { background: #13241d66; }
+
+#dialog form label { gap: 7px; }
+#dialog form textarea { min-height: 100px; }
+
+#dialog .actions {
+  justify-content: flex-end;
+  margin-top: 15px;
+}
+
+#notice:empty { display: none; }
+
+#notice {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 3;
+  max-width: calc(100% - 36px);
+  padding: 12px 17px;
+  color: white;
+  background: #104f31;
+  border-radius: 8px;
+}
+
+
+/* 12. RINGKASAN PENDAPATAN (4 kartu sejajar)
+   ========================================================================== */
+.income-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+}
+
+.income-summary .stat { height: 100%; }
+
+/* Jarak antara kartu ringkasan dan riwayat pendapatan */
+.income-summary + section.card { margin-top: 18px; }
+
+
+/* 13. RESPONSIF
+   ========================================================================== */
+@media (max-width: 1050px) {
+  main,
+  header {
+    padding-left: 17px;
+    padding-right: 17px;
+  }
+
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 900px) {
+  .income-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 730px) {
+  main { padding: 15px 12px; }
+
+  header { padding: 9px 12px; }
+
+  .workspace header.topbar {
+    gap: 10px;
+    padding: 10px 12px;
+  }
+
+  .header-actions { gap: 7px; }
+  .period { display: none; }
+
+  .cols,
+  .profile { grid-template-columns: 1fr; }
+
+  .card { padding: 12px; }
+
+  .stat { gap: 7px; }
+  .stat-icon { width: 28px; height: 28px; }
+  .stat strong { font-size: 1.2rem; }
+  .stat small { font-size: .72rem; }
+}
+
+@media (max-width: 640px) {
+  .shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 5;
+    width: min(306px, calc(100% - 46px));
+    height: 100dvh;
+  }
+
+  .sidebar .brand { max-width: calc(100% - 24px); }
+  .sidebar nav a { white-space: normal; }
+
+  .sidebar-toggle {
+    position: fixed;
+    top: 12px;
+    left: calc(min(306px, 100% - 46px) + 3px);
+    z-index: 6;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+    color: var(--sidebar-green);
+    background: var(--sidebar-surface);
+    border: 1px solid var(--sidebar-line);
+    border-radius: 8px;
+  }
+
+  .sidebar-toggle svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .sidebar-closed .sidebar { visibility: hidden; }
+  .sidebar-closed .sidebar-toggle { left: 10px; }
+
+  /* Ruang untuk tombol toggle sidebar */
+  .workspace header.topbar { padding-left: 60px; }
+}
+
+@media (max-width: 520px) {
+  .income-summary { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 420px) {
+  .topbar-title small,
+  .notification-icon { display: none; }
+}
+
+
+/*
+   DASHBOARD
+ */
+
+.budget-overview {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.budget-overview-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.budget-overview-head h2 {
+    margin: 5px 0 4px;
+    font-size: 20px;
+}
+
+.budget-overview-head p,
+.budget-progress p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    font-weight: 800;
+    color: var(--green);
+}
+
+.budget-source {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.budget-cards {
+    margin: 0;
+}
+
+.budget-quarter-list {
+    display: grid;
+    gap: 18px;
+    padding: 8px 2px;
+}
+
+.budget-quarter-title {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 12px;
+}
+
+.budget-quarter-title span {
+    color: var(--muted);
+    text-align: right;
+    font-size: 11px;
+}
+
+.budget-track {
+    height: 10px;
+    background: #edf2ee;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    margin: 8px 0;
+}
+
+.budget-track i,
+.budget-track em {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    border-radius: 20px;
+    background: #9bd3a8;
+}
+
+.budget-track em {
+    background: var(--green);
+}
+
+.budget-legend {
+    display: flex;
+    gap: 18px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.budget-legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.budget-legend i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #9bd3a8;
+}
+
+.budget-legend span + span i {
+    background: var(--green);
+}
+
+.budget-progress {
+    padding: 14px 2px 8px;
+}
+
+.budget-progress > strong {
+    font-size: 34px;
+    display: block;
+    color: var(--green);
+    margin-bottom: 12px;
+}
+
+.budget-progress .budget-track {
+    height: 13px;
+}
+
+.budget-note {
+    margin: 12px 0 0;
+    padding: 12px;
+    background: var(--pale);
+    border-radius: 10px;
+    font-size: 12px;
+    color: #415448;
+}
+
+.budget-percent {
+    font-weight: 700;
+    color: var(--green);
+}
+
+@media (max-width: 760px) {
+    .budget-overview-head {
+        align-items: flex-start;
+    }
+
+    .budget-quarter-title {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    .budget-quarter-title span {
+        text-align: left;
+    }
+
+    .budget-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 420px) {
+    .budget-cards {
+        grid-template-columns: 1fr;
+    }
+}
